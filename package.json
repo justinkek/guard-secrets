@@ -1,0 +1,11 @@
+{
+	"name": "guard-secrets",
+	"version": "0.1.0",
+	"description": "Keeps credentials out of the transcript and the repository.",
+	"license": "MIT",
+	"author": {
+		"name": "Justin Kek",
+		"email": "justinkekjq@gmail.com"
+	},
+	"displayName": "guard-secrets"
+}

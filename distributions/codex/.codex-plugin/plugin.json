@@ -1,0 +1,10 @@
+{
+	"name": "guard-secrets",
+	"version": "0.1.0",
+	"description": "Keeps credentials out of the transcript and the repository.",
+	"hooks": "./hooks/hooks.json",
+	"interface": {
+		"displayName": "guard-secrets",
+		"shortDescription": "Keeps credentials out of the transcript and the repository."
+	}
+}

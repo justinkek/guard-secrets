@@ -1,0 +1,47 @@
+{
+	"name": "guard-secrets",
+	"version": "0.1.0",
+	"description": "Keeps credentials out of the transcript and the repository.",
+	"displayName": "guard-secrets",
+	"license": "MIT",
+	"repository": "justinkek/guard-secrets",
+	"ai-plugin-sdk": {
+		"version": "0.6.3"
+	},
+	"author": {
+		"name": "Justin Kek",
+		"email": "justinkekjq@gmail.com"
+	},
+	"hooks": {
+		"PreToolUse": [
+			"refuse-a-secret.sh"
+		]
+	},
+	"settings": {
+		"SENSITIVE_NAMES": {
+			"kind": "text",
+			"default": "SECRET TOKEN PASSWORD PASSWD CREDENTIAL PASSPHRASE PRIVATE_KEY API_KEY APIKEY ACCESS_KEY SIGNING_KEY ENCRYPTION_KEY MASTER_KEY",
+			"says": "an environment variable whose name holds one of these words, in any case, is never printed"
+		},
+		"SECRET_PATHS": {
+			"kind": "text",
+			"default": ".env .pem .key id_rsa id_ed25519 .npmrc .netrc /.ssh /.aws /.config/gcloud credentials",
+			"says": "a shell command that names a path holding one of these is refused"
+		},
+		"ENV_FILE_EXEMPTIONS": {
+			"kind": "text",
+			"default": ".env.example .env.sample .env.template .env.dist",
+			"says": "env file names that hold no secret and may be read and written"
+		},
+		"UNCOVERED_COMMANDS": {
+			"kind": "text",
+			"default": "grep egrep fgrep rg awk strings od xxd nl tac find jq diff ls readlink wc command",
+			"says": "the shell commands checked for a secret path, which should be every reader your own deny rules do not already cover"
+		},
+		"GITIGNORE_GATE": {
+			"kind": "switch",
+			"default": "on",
+			"says": "asks before a write to a gitignored file, which would not show in git status"
+		}
+	}
+}

@@ -1,0 +1,15 @@
+{
+	"name": "guard-secrets",
+	"description": "Keeps credentials out of the transcript and the repository.",
+	"owner": {
+		"name": "Justin Kek",
+		"email": "justinkekjq@gmail.com"
+	},
+	"plugins": [
+		{
+			"name": "guard-secrets",
+			"source": "./distributions/claude",
+			"description": "Keeps credentials out of the transcript and the repository."
+		}
+	]
+}

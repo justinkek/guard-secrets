@@ -1,0 +1,9 @@
+{
+	"name": "guard-secrets",
+	"version": "0.1.0",
+	"description": "Keeps credentials out of the transcript and the repository.",
+	"author": {
+		"name": "Justin Kek",
+		"email": "justinkekjq@gmail.com"
+	}
+}

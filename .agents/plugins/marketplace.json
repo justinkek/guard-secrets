@@ -1,0 +1,16 @@
+{
+	"name": "guard-secrets",
+	"interface": {
+		"displayName": "guard-secrets",
+		"shortDescription": "Keeps credentials out of the transcript and the repository."
+	},
+	"plugins": [
+		{
+			"name": "guard-secrets",
+			"source": {
+				"source": "local",
+				"path": "./distributions/codex"
+			}
+		}
+	]
+}
