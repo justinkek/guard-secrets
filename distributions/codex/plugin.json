@@ -1,0 +1,35 @@
+{
+	"name": "guard-secrets",
+	"version": "0.1.0",
+	"description": "Keep a credential out of what gets staged, written and read aloud.",
+	"author": {
+		"name": "Justin Kek",
+		"email": "justinkekjq@gmail.com"
+	},
+	"license": "MIT",
+	"repository": "justinkek/guard-secrets",
+	"ai-plugin-sdk": {
+		"version": "0.15.1"
+	},
+	"ships": [
+		"rules"
+	],
+	"hooks": {
+		"session_start": [
+			"load-rules.sh"
+		],
+		"before_tool": [
+			{
+				"script": "guard-secrets.sh",
+				"on": ["bash(git add *)", "edit", "write", "multi_edit"]
+			}
+		]
+	},
+	"settings": {
+		"SECRET_FILES": {
+			"kind": "text",
+			"default": ".env:.env.*:*.pem:*.key:*.p12:*.pfx:id_rsa:id_ed25519:credentials.json:service-account*.json:.npmrc:.pypirc:.netrc",
+			"says": "the file names a credential lives in, separated by colons"
+		}
+	}
+}

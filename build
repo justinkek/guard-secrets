@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+
+set -e
+
+plugin="$(cd "$(dirname "$0")" && pwd)"
+sdk="${AI_PLUGIN_SDK:-$plugin/../ai-plugin-sdk}"
+
+if [ ! -x "$sdk/build" ]; then
+  printf 'no ai-plugin-sdk at %s\n\n' "$sdk" >&2
+  printf 'git clone https://github.com/justinkek/ai-plugin-sdk %s\n' "$sdk" >&2
+  printf 'or set AI_PLUGIN_SDK to where yours is.\n' >&2
+  exit 1
+fi
+
+"$sdk/build" "$plugin" "$@"

@@ -1,0 +1,15 @@
+{
+	"name": "guard-secrets",
+	"description": "Keep a credential out of what gets staged, written and read aloud.",
+	"owner": {
+		"name": "Justin Kek",
+		"email": "justinkekjq@gmail.com"
+	},
+	"plugins": [
+		{
+			"name": "guard-secrets",
+			"source": "./distributions/claude",
+			"description": "Keep a credential out of what gets staged, written and read aloud."
+		}
+	]
+}

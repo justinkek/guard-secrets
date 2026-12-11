@@ -1,0 +1,10 @@
+{
+	"name": "guard-secrets",
+	"version": "0.1.0",
+	"description": "Keep a credential out of what gets staged, written and read aloud.",
+	"author": {
+		"name": "Justin Kek",
+		"email": "justinkekjq@gmail.com"
+	},
+	"license": "MIT"
+}

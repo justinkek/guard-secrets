@@ -1,0 +1,84 @@
+{
+	"hooks": {
+		"SessionStart": [
+			{
+				"hooks": [
+					{
+						"type": "command",
+						"command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/unless-paused.sh\" \"${CLAUDE_PLUGIN_ROOT}/hooks/load-rules.sh\""
+					},
+					{
+						"type": "command",
+						"command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/unless-paused.sh\" \"${CLAUDE_PLUGIN_ROOT}/hooks/mark-session-started.sh\""
+					}
+				]
+			}
+		],
+		"PreToolUse": [
+			{
+				"matcher": "Bash",
+				"hooks": [
+					{
+						"type": "command",
+						"command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/unless-paused.sh\" \"${CLAUDE_PLUGIN_ROOT}/hooks/guard-secrets.sh\"",
+						"if": "Bash(git add *)"
+					}
+				]
+			},
+			{
+				"matcher": "Edit",
+				"hooks": [
+					{
+						"type": "command",
+						"command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/unless-paused.sh\" \"${CLAUDE_PLUGIN_ROOT}/hooks/guard-secrets.sh\""
+					}
+				]
+			},
+			{
+				"matcher": "MultiEdit",
+				"hooks": [
+					{
+						"type": "command",
+						"command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/unless-paused.sh\" \"${CLAUDE_PLUGIN_ROOT}/hooks/guard-secrets.sh\""
+					}
+				]
+			},
+			{
+				"matcher": "Write",
+				"hooks": [
+					{
+						"type": "command",
+						"command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/unless-paused.sh\" \"${CLAUDE_PLUGIN_ROOT}/hooks/guard-secrets.sh\""
+					}
+				]
+			},
+			{
+				"matcher": "mcp__remote-devices__device_bash",
+				"hooks": [
+					{
+						"type": "command",
+						"command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/unless-paused.sh\" \"${CLAUDE_PLUGIN_ROOT}/hooks/guard-secrets.sh\""
+					}
+				]
+			}
+		],
+		"UserPromptSubmit": [
+			{
+				"hooks": [
+					{
+						"type": "command",
+						"command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/unless-paused.sh\" \"${CLAUDE_PLUGIN_ROOT}/hooks/note-a-new-version.sh\""
+					},
+					{
+						"type": "command",
+						"command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/unless-paused.sh\" \"${CLAUDE_PLUGIN_ROOT}/hooks/print-session-start-if-missed.sh\""
+					},
+					{
+						"type": "command",
+						"command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/unless-paused.sh\" \"${CLAUDE_PLUGIN_ROOT}/hooks/replay-notes.sh\""
+					}
+				]
+			}
+		]
+	}
+}
