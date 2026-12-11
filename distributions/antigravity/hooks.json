@@ -1,0 +1,39 @@
+{
+	"guard-secrets": {
+		"SessionStart": [
+			{
+				"type": "command",
+				"command": "bash \"./antigravity-hook.sh\" SessionStart \"load-rules.sh\""
+			},
+			{
+				"type": "command",
+				"command": "bash \"./antigravity-hook.sh\" SessionStart \"mark-session-started.sh\""
+			}
+		],
+		"PreToolUse": [
+			{
+				"matcher": "^(multi_replace_file_content|replace_file_content|run_command|write_to_file)$",
+				"hooks": [
+					{
+						"type": "command",
+						"command": "bash \"./antigravity-hook.sh\" PreToolUse \"guard-secrets.sh\""
+					}
+				]
+			}
+		],
+		"PreInvocation": [
+			{
+				"type": "command",
+				"command": "bash \"./antigravity-hook.sh\" UserPromptSubmit \"note-a-new-version.sh\""
+			},
+			{
+				"type": "command",
+				"command": "bash \"./antigravity-hook.sh\" UserPromptSubmit \"print-session-start-if-missed.sh\""
+			},
+			{
+				"type": "command",
+				"command": "bash \"./antigravity-hook.sh\" UserPromptSubmit \"replay-notes.sh\""
+			}
+		]
+	}
+}

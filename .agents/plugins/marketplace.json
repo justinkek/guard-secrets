@@ -1,0 +1,16 @@
+{
+	"name": "guard-secrets",
+	"interface": {
+		"displayName": "guard-secrets",
+		"shortDescription": "Keep a credential out of what gets staged, written and read aloud."
+	},
+	"plugins": [
+		{
+			"name": "guard-secrets",
+			"source": {
+				"source": "local",
+				"path": "./distributions/codex"
+			}
+		}
+	]
+}
